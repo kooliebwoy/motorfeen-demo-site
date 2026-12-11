@@ -1,0 +1,5 @@
+[
+  { "name": "Intro Workshop", "price": 45, "duration": "90 mins" },
+  { "name": "Private Studio Session", "price": 95, "duration": "2 hours" },
+  { "name": "Weekend Intensive", "price": 160, "duration": "4 hours" }
+]
