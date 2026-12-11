@@ -1,0 +1,18 @@
+{
+  "name": "motorfeen-demo-site",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 5566",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "hono": "^4.7.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260223.0",
+    "typescript": "^5.8.2",
+    "wrangler": "4.98.0"
+  }
+}
