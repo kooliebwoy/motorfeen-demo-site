@@ -1,10 +1,20 @@
 import { Hono } from 'hono';
+import { getMotorfeenContent, forwardLeadToMotorfeen, type MotorfeenEnv } from "./motorfeen";
 
 type Bindings = Record<string, string | undefined>;
 
 const app = new Hono<{ Bindings: Bindings }>();
 
-const UPCOMING_DATES = [
+
+/* __motorfeen_content_middleware__ */
+app.use("*", async (c, next) => {
+  if (c.req.path === "/" || c.req.path.startsWith("/signup") || c.req.path === "/api/signup") {
+    const mfContent = await getMotorfeenContent(c.env);
+    if (Array.isArray((mfContent as any)["upcoming_dates"])) UPCOMING_DATES = (mfContent as any)["upcoming_dates"];
+  }
+  await next();
+});
+let UPCOMING_DATES = [
   { value: '2026-05-02', label: 'May 2 — Spring Open House', time: '10:00 AM - 1:00 PM' },
   { value: '2026-05-16', label: 'May 16 — Weekend Workshop', time: '2:00 PM - 4:30 PM' },
   { value: '2026-06-06', label: 'June 6 — Summer Kickoff', time: '6:00 PM - 8:00 PM' },
