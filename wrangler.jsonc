@@ -2,5 +2,11 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "motorfeen-demo-site",
   "main": "src/index.ts",
-  "compatibility_date": "2026-01-01"
+  "compatibility_date": "2026-01-01",
+  "vars": {
+    "MOTORFEEN_API_URL": "https://kuratchi.cloud",
+    "MOTORFEEN_SITE_ID": "197ef578-f860-4a58-a6f9-c0500c57b6f6",
+    "MOTORFEEN_PUBLIC_KEY": "mf_pub_ad0473f03cba687efadc7ae70e6080453c9ba280",
+    "MOTORFEEN_INGEST_KEY": "mf_ingest_fd5d18e9fd50d13ebcfaf9dd30b630296d0b0fff"
+  }
 }
