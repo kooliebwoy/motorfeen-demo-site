@@ -1,0 +1,47 @@
+[
+  {
+    "id": "atv-polaris-sportsman-570",
+    "title": "2026 Polaris Sportsman 570",
+    "category": "Utility ATV",
+    "price": 7499,
+    "status": "in_stock",
+    "year": 2026,
+    "make": "Polaris",
+    "model": "Sportsman 570",
+    "engine": "567cc ProStar",
+    "drivetrain": "On-Demand AWD / 2WD",
+    "sku": "POL-SP570-26",
+    "image": "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=800&q=80",
+    "description": "Reliable trail and ranch workhorse with 1,350 lb towing capacity and electronic power steering."
+  },
+  {
+    "id": "atv-canam-outlander-700",
+    "title": "2026 Can-Am Outlander 700 XT",
+    "category": "Trail ATV",
+    "price": 9299,
+    "status": "in_stock",
+    "year": 2026,
+    "make": "Can-Am",
+    "model": "Outlander 700 XT",
+    "engine": "650cc Rotax ACE",
+    "drivetrain": "Selectable 2WD / 4WD Visco-Lok",
+    "sku": "CAM-OUT700-26",
+    "image": "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=800&q=80",
+    "description": "Factory 3,500 lb winch, heavy-duty bumpers, and Visco-Lok QE auto-locking front differential."
+  },
+  {
+    "id": "atv-honda-foreman-4x4",
+    "title": "2025 Honda FourTrax Foreman 4x4",
+    "category": "Utility ATV",
+    "price": 8199,
+    "status": "pending",
+    "year": 2025,
+    "make": "Honda",
+    "model": "FourTrax Foreman 4x4",
+    "engine": "518cc Liquid-Cooled",
+    "drivetrain": "TraxLok 2WD / 4WD",
+    "sku": "HON-FM520-25",
+    "image": "https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=800&q=80",
+    "description": "Long-lasting longitudinally mounted engine with five-speed manual transmission and locking front diff."
+  }
+]

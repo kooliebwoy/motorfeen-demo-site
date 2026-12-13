@@ -1,4 +1,5 @@
 import { Hono } from 'hono';
+import inventory from '../data/inventory.json';
 
 type Bindings = Record<string, string | undefined>;
 
@@ -31,6 +32,33 @@ app.get('/', (c) => {
     (item) => `<option value="${escapeHtml(item.value)}">${escapeHtml(item.label)}</option>`,
   ).join('');
 
+  const inventoryCardsHtml = inventory
+    .map((unit) => {
+      const priceText = `$${Number(unit.price || 0).toLocaleString('en-US')}`;
+      const statusLabel =
+        unit.status === 'sold' ? 'Sold' : unit.status === 'pending' ? 'Pending' : 'In Stock';
+      const statusClass =
+        unit.status === 'sold' ? 'sold' : unit.status === 'pending' ? 'pending' : 'in-stock';
+      return `
+      <article class="inv-card">
+        <img src="${escapeHtml(unit.image || '')}" alt="${escapeHtml(unit.title || '')}" />
+        <div class="inv-body">
+          <div class="inv-top">
+            <span class="inv-cat">${escapeHtml(unit.category || 'ATV')}</span>
+            <span class="inv-badge ${statusClass}">${statusLabel}</span>
+          </div>
+          <h3>${escapeHtml(unit.title || '')}</h3>
+          <div class="inv-price">${priceText}</div>
+          <p class="inv-desc">${escapeHtml(unit.description || '')}</p>
+          <div class="inv-specs">
+            <span>${escapeHtml(unit.engine || '')}</span>
+            <span>${escapeHtml(unit.drivetrain || '')}</span>
+          </div>
+        </div>
+      </article>`;
+    })
+    .join('');
+
   return c.html(`<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -59,6 +87,21 @@ app.get('/', (c) => {
     button:hover { background: #1e293b; }
     .status { font-size: 0.875rem; min-height: 1.25rem; color: #15803d; }
     .status.error { color: #b91c1c; }
+    .inv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.15rem; }
+    .inv-card { border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+    .inv-card img { width: 100%; height: 165px; object-fit: cover; background: #e2e8f0; }
+    .inv-body { padding: 1rem; display: grid; gap: 0.45rem; }
+    .inv-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; }
+    .inv-cat { color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .inv-badge { padding: 0.15rem 0.5rem; border-radius: 999px; font-weight: 600; }
+    .inv-badge.in-stock { background: #dcfce7; color: #166534; }
+    .inv-badge.pending { background: #fef3c7; color: #92400e; }
+    .inv-badge.sold { background: #f1f5f9; color: #475569; }
+    .inv-body h3 { margin: 0; font-size: 1rem; }
+    .inv-price { font-size: 1.15rem; font-weight: 700; color: #0f172a; }
+    .inv-desc { margin: 0; font-size: 0.84rem; color: #475569; }
+    .inv-specs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.25rem; }
+    .inv-specs span { font-size: 0.75rem; padding: 0.2rem 0.5rem; background: #f1f5f9; border-radius: 6px; color: #334155; }
   </style>
 </head>
 <body>
@@ -67,6 +110,12 @@ app.get('/', (c) => {
       <h1>Northside Workshop</h1>
       <p>Simple single-page site with upcoming dates and two forms for testing Motorfeen.</p>
     </header>
+
+    <section class="card">
+      <h2>Featured ATVs For Sale</h2>
+      <p class="sub">Current powersports inventory ready for trail or ranch work.</p>
+      <div class="inv-grid">${inventoryCardsHtml}</div>
+    </section>
 
     <section class="card">
       <h2>Upcoming Dates</h2>
