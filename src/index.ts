@@ -91,7 +91,7 @@ app.get('/', (c) => {
       </section>
 
       <section class="card">
-        <h2>Contact Us</h2>
+        <h2>Contact Us TODAY!</h2>
         <p class="sub">Have a question? Send us a quick note.</p>
         <form id="contact-form" action="/api/contact" method="POST">
           <label>Name <input type="text" name="name" required placeholder="Jordan Lee" /></label>
