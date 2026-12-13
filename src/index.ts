@@ -39,21 +39,25 @@ app.get('/', (c) => {
         unit.status === 'sold' ? 'Sold' : unit.status === 'pending' ? 'Pending' : 'In Stock';
       const statusClass =
         unit.status === 'sold' ? 'sold' : unit.status === 'pending' ? 'pending' : 'in-stock';
+      const specsObj = (unit as any).specs && typeof (unit as any).specs === 'object' ? (unit as any).specs : {};
+      const quickSpecs = Object.values(specsObj).slice(0, 2);
       return `
       <article class="inv-card">
-        <img src="${escapeHtml(unit.image || '')}" alt="${escapeHtml(unit.title || '')}" />
+        <a href="/inventory/${encodeURIComponent(unit.id)}" style="display:block;">
+          <img src="${escapeHtml(unit.image || '')}" alt="${escapeHtml(unit.title || '')}" />
+        </a>
         <div class="inv-body">
           <div class="inv-top">
-            <span class="inv-cat">${escapeHtml(unit.category || 'ATV')}</span>
+            <span class="inv-cat">${escapeHtml(unit.category || 'Item')}</span>
             <span class="inv-badge ${statusClass}">${statusLabel}</span>
           </div>
-          <h3>${escapeHtml(unit.title || '')}</h3>
+          <h3><a href="/inventory/${encodeURIComponent(unit.id)}" style="color:inherit;text-decoration:none;">${escapeHtml(unit.title || '')}</a></h3>
           <div class="inv-price">${priceText}</div>
           <p class="inv-desc">${escapeHtml(unit.description || '')}</p>
           <div class="inv-specs">
-            <span>${escapeHtml(unit.engine || '')}</span>
-            <span>${escapeHtml(unit.drivetrain || '')}</span>
+            ${quickSpecs.map((val) => `<span>${escapeHtml(String(val))}</span>`).join('')}
           </div>
+          <a class="inv-cta" href="/inventory/${encodeURIComponent(unit.id)}">View Details &rarr;</a>
         </div>
       </article>`;
     })
@@ -102,6 +106,8 @@ app.get('/', (c) => {
     .inv-desc { margin: 0; font-size: 0.84rem; color: #475569; }
     .inv-specs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.25rem; }
     .inv-specs span { font-size: 0.75rem; padding: 0.2rem 0.5rem; background: #f1f5f9; border-radius: 6px; color: #334155; }
+    .inv-cta { display: inline-block; margin-top: 0.5rem; font-size: 0.85rem; font-weight: 600; color: #0f172a; text-decoration: none; }
+    .inv-cta:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -183,6 +189,80 @@ app.get('/', (c) => {
     wireForm('rsvp-form', 'rsvp-status');
     wireForm('contact-form', 'contact-status');
   </script>
+</body>
+</html>`);
+});
+
+app.get('/inventory/:id', (c) => {
+  const id = c.req.param('id');
+  const unit = inventory.find((u) => u.id === id);
+  if (!unit) {
+    return c.html('<h1>Item not found</h1><p><a href="/">Back to inventory</a></p>', 404);
+  }
+  const priceText = `$${Number(unit.price || 0).toLocaleString('en-US')}`;
+  const statusLabel =
+    unit.status === 'sold' ? 'Sold' : unit.status === 'pending' ? 'Pending' : 'In Stock';
+  const specsObj = (unit as any).specs && typeof (unit as any).specs === 'object' ? (unit as any).specs : {};
+  const specsRows = Object.entries(specsObj)
+    .map(
+      ([k, v]) => `<tr><th>${escapeHtml(k.replace(/[_-]+/g, ' ').replace(/\b\w/g, (ch) => ch.toUpperCase()))}</th><td>${escapeHtml(String(v))}</td></tr>`,
+    )
+    .join('');
+  const featuresList = Array.isArray((unit as any).features)
+    ? (unit as any).features.map((f: string) => `<li>${escapeHtml(f)}</li>`).join('')
+    : '';
+  const galleryImgs = Array.isArray((unit as any).gallery) && (unit as any).gallery.length > 0
+    ? (unit as any).gallery
+    : unit.image
+      ? [unit.image]
+      : [];
+
+  return c.html(`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>${escapeHtml(unit.title)} — Northside Workshop</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f8fafc; color: #0f172a; line-height: 1.5; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    .back { display: inline-block; margin-bottom: 1.25rem; color: #475569; text-decoration: none; font-size: 0.9rem; }
+    .back:hover { color: #0f172a; }
+    .hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem; }
+    .hero img.main { width: 100%; height: 280px; object-fit: cover; border-radius: 12px; border: 1px solid #e2e8f0; }
+    .thumbs { display: flex; gap: 0.5rem; margin-top: 0.6rem; flex-wrap: wrap; }
+    .thumbs img { width: 72px; height: 52px; object-fit: cover; border-radius: 6px; border: 1px solid #cbd5e1; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; }
+    .price { font-size: 1.65rem; font-weight: 700; margin: 0.5rem 0; }
+    .pill { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; background: #dcfce7; color: #166534; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 0.6rem 0.5rem; border-bottom: 1px solid #e2e8f0; }
+    th { color: #64748b; font-weight: 500; width: 42%; }
+    ul { margin: 0.5rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="/">&larr; Back to all inventory</a>
+    <div class="hero">
+      <div>
+        ${galleryImgs[0] ? `<img class="main" src="${escapeHtml(galleryImgs[0])}" alt="${escapeHtml(unit.title)}" />` : ''}
+        ${galleryImgs.length > 1 ? `<div class="thumbs">${galleryImgs.map((src: string) => `<img src="${escapeHtml(src)}" alt="" />`).join('')}</div>` : ''}
+      </div>
+      <div class="card" style="margin:0;">
+        <span class="pill">${escapeHtml(statusLabel)}</span>
+        <h1 style="margin:0.5rem 0 0;font-size:1.6rem;">${escapeHtml(unit.title)}</h1>
+        <div class="price">${priceText}</div>
+        <p style="color:#475569;margin:0.5rem 0 1rem;">${escapeHtml(unit.description || '')}</p>
+        ${unit.sku ? `<div style="font-size:0.82rem;color:#64748b;">SKU: <code>${escapeHtml(unit.sku)}</code></div>` : ''}
+      </div>
+    </div>
+
+    ${specsRows ? `<section class="card"><h2 style="margin:0 0 0.75rem;font-size:1.15rem;">Specifications</h2><table><tbody>${specsRows}</tbody></table></section>` : ''}
+    ${featuresList ? `<section class="card"><h2 style="margin:0 0 0.5rem;font-size:1.15rem;">Highlights &amp; Features</h2><ul>${featuresList}</ul></section>` : ''}
+  </div>
 </body>
 </html>`);
 });

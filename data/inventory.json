@@ -8,11 +8,28 @@
     "year": 2026,
     "make": "Polaris",
     "model": "Sportsman 570",
-    "engine": "567cc ProStar",
-    "drivetrain": "On-Demand AWD / 2WD",
     "sku": "POL-SP570-26",
-    "image": "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=800&q=80",
-    "description": "Reliable trail and ranch workhorse with 1,350 lb towing capacity and electronic power steering."
+    "image": "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=900&q=80"
+    ],
+    "description": "Reliable trail and ranch workhorse with 1,350 lb towing capacity, smooth MacPherson strut suspension, and electronic power steering.",
+    "specs": {
+      "engine": "567cc ProStar 4-Stroke Single",
+      "horsepower": "44 HP",
+      "drivetrain": "On-Demand True AWD / 2WD",
+      "towing_capacity": "1,350 lbs",
+      "ground_clearance": "11.5 in",
+      "fuel_capacity": "4.5 gal",
+      "dry_weight": "705 lbs"
+    },
+    "features": [
+      "Multi-Select Electronic Power Steering (EPS)",
+      "True On-Demand All-Wheel Drive",
+      "270 lb combined front & rear rack capacity",
+      "Factory pre-wired for winch and plow"
+    ]
   },
   {
     "id": "atv-canam-outlander-700",
@@ -23,11 +40,28 @@
     "year": 2026,
     "make": "Can-Am",
     "model": "Outlander 700 XT",
-    "engine": "650cc Rotax ACE",
-    "drivetrain": "Selectable 2WD / 4WD Visco-Lok",
     "sku": "CAM-OUT700-26",
-    "image": "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=800&q=80",
-    "description": "Factory 3,500 lb winch, heavy-duty bumpers, and Visco-Lok QE auto-locking front differential."
+    "image": "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=900&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1558980664-769d59546b3d?auto=format&fit=crop&w=900&q=80"
+    ],
+    "description": "Built for rugged backcountry trails with a factory 3,500 lb winch, heavy-duty bumpers, and Visco-Lok QE auto-locking front differential.",
+    "specs": {
+      "engine": "650cc Rotax ACE Single Cylinder",
+      "horsepower": "50 HP",
+      "drivetrain": "Selectable 2WD / 4WD Visco-Lok QE",
+      "towing_capacity": "1,830 lbs",
+      "ground_clearance": "12.0 in",
+      "fuel_capacity": "5.1 gal",
+      "dry_weight": "815 lbs"
+    },
+    "features": [
+      "Factory 3,500 lb Can-Am HD Winch",
+      "Tri-Mode Dynamic Power Steering (DPS)",
+      "Heavy-duty front and rear steel bumpers",
+      "Full skid plate & waterproof storage box"
+    ]
   },
   {
     "id": "atv-honda-foreman-4x4",
@@ -38,10 +72,26 @@
     "year": 2025,
     "make": "Honda",
     "model": "FourTrax Foreman 4x4",
-    "engine": "518cc Liquid-Cooled",
-    "drivetrain": "TraxLok 2WD / 4WD",
     "sku": "HON-FM520-25",
-    "image": "https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=800&q=80",
-    "description": "Long-lasting longitudinally mounted engine with five-speed manual transmission and locking front diff."
+    "image": "https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=900&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=900&q=80"
+    ],
+    "description": "Legendary Honda durability with a longitudinally mounted 518cc engine, five-speed manual transmission, and locking front differential.",
+    "specs": {
+      "engine": "518cc Liquid-Cooled OHV",
+      "horsepower": "28.7 HP",
+      "drivetrain": "TraxLok 2WD / 4WD w/ Diff Lock",
+      "towing_capacity": "848 lbs",
+      "ground_clearance": "7.5 in",
+      "fuel_capacity": "3.9 gal",
+      "dry_weight": "635 lbs"
+    },
+    "features": [
+      "Five-speed manual transmission with reverse",
+      "Independent TraxLok 2WD / 4WD selector",
+      "Front & rear steel utility cargo racks",
+      "Electric start with auxiliary recoil"
+    ]
   }
 ]
