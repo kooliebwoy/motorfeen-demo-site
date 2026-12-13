@@ -2,5 +2,11 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "motorfeen-demo-site",
   "main": "src/index.ts",
-  "compatibility_date": "2026-01-01"
+  "compatibility_date": "2026-01-01",
+  "vars": {
+    "MOTORFEEN_API_URL": "http://localhost:5173",
+    "MOTORFEEN_SITE_ID": "bad3a250-f7fd-4285-88fd-a4a3d75cdf7a",
+    "MOTORFEEN_PUBLIC_KEY": "mf_pub_475c55089d723106d6852deff99de43ed3d2e335",
+    "MOTORFEEN_INGEST_KEY": "mf_ingest_ec0cd6cda4c71fb7e417f06189e06a70677e2d36"
+  }
 }
