@@ -1,5 +1,8 @@
 import { Hono } from 'hono';
 import inventory from '../data/inventory.json';
+import posts from '../data/posts.json';
+import { renderAboutPage } from './pages/about';
+import { renderContactPage } from './pages/contact';
 
 type Bindings = Record<string, string | undefined>;
 
@@ -262,6 +265,103 @@ app.get('/inventory/:id', (c) => {
 
     ${specsRows ? `<section class="card"><h2 style="margin:0 0 0.75rem;font-size:1.15rem;">Specifications</h2><table><tbody>${specsRows}</tbody></table></section>` : ''}
     ${featuresList ? `<section class="card"><h2 style="margin:0 0 0.5rem;font-size:1.15rem;">Highlights &amp; Features</h2><ul>${featuresList}</ul></section>` : ''}
+  </div>
+</body>
+</html>`);
+});
+
+app.get('/about', (c) => c.html(renderAboutPage()));
+app.get('/contact', (c) => c.html(renderContactPage()));
+
+app.get('/blog', (c) => {
+  const published = (posts as any[]).filter((p) => String(p.status ?? 'published').toLowerCase() !== 'draft');
+  const cardsHtml = published
+    .map(
+      (post) => `
+      <article class="card" style="display:grid;gap:0.75rem;">
+        ${post.coverImage ? `<a href="/blog/${encodeURIComponent(post.slug)}"><img src="${escapeHtml(post.coverImage)}" alt="${escapeHtml(post.title)}" style="width:100%;height:220px;object-fit:cover;border-radius:8px;" /></a>` : ''}
+        <div style="font-size:0.82rem;color:#64748b;">${escapeHtml(post.publishedAt || '')}${post.author ? ` · ${escapeHtml(post.author)}` : ''}</div>
+        <h2 style="margin:0;"><a href="/blog/${encodeURIComponent(post.slug)}" style="color:inherit;text-decoration:none;">${escapeHtml(post.title)}</a></h2>
+        <p style="margin:0;color:#475569;">${escapeHtml(post.excerpt || '')}</p>
+        <a href="/blog/${encodeURIComponent(post.slug)}" style="font-weight:600;color:#0f172a;text-decoration:none;">Read Article &rarr;</a>
+      </article>`,
+    )
+    .join('');
+
+  return c.html(`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Blog — Northside Workshop</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #f8fafc; color: #0f172a; line-height: 1.6; }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    nav { display: flex; gap: 1rem; margin-bottom: 1.75rem; font-size: 0.9rem; }
+    nav a { color: #334155; text-decoration: none; font-weight: 500; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; margin-bottom: 1.25rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/blog">Blog</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <h1 style="margin:0 0 1.25rem;">Blog &amp; Trail Guides</h1>
+    ${cardsHtml || '<p>No articles published yet.</p>'}
+  </div>
+</body>
+</html>`);
+});
+
+app.get('/blog/:slug', (c) => {
+  const slug = c.req.param('slug');
+  const post = (posts as any[]).find((p) => p.slug === slug || p.id === slug);
+  if (!post) return c.html('<h1>Article not found</h1><p><a href="/blog">Back to Blog</a></p>', 404);
+
+  const paragraphs = String(post.body || '')
+    .split(/\n{2,}/)
+    .map((block) => {
+      const trimmed = block.trim();
+      if (!trimmed) return '';
+      if (trimmed.startsWith('## ')) return `<h2>${escapeHtml(trimmed.slice(3))}</h2>`;
+      const imgMatch = trimmed.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+      if (imgMatch) {
+        return `<figure style="margin:1.25rem 0;"><img src="${escapeHtml(imgMatch[2])}" alt="${escapeHtml(imgMatch[1])}" style="width:100%;border-radius:10px;" /></figure>`;
+      }
+      return `<p>${escapeHtml(trimmed)}</p>`;
+    })
+    .join('');
+
+  return c.html(`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>${escapeHtml(post.title)} — Northside Workshop</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #f8fafc; color: #0f172a; line-height: 1.7; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 2rem; }
+    h1 { margin: 0.4rem 0 0.75rem; font-size: 1.9rem; line-height: 1.25; }
+    h2 { margin: 1.5rem 0 0.5rem; font-size: 1.2rem; }
+    p { margin: 0 0 1rem; color: #334155; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p style="margin-bottom:1.25rem;"><a href="/blog" style="color:#475569;text-decoration:none;">&larr; Back to Blog</a></p>
+    <article class="card">
+      <div style="font-size:0.85rem;color:#64748b;">${escapeHtml(post.publishedAt || '')}${post.author ? ` · ${escapeHtml(post.author)}` : ''}</div>
+      <h1>${escapeHtml(post.title)}</h1>
+      ${post.coverImage ? `<img src="${escapeHtml(post.coverImage)}" alt="${escapeHtml(post.title)}" style="width:100%;height:300px;object-fit:cover;border-radius:10px;margin-bottom:1.5rem;" />` : ''}
+      ${paragraphs}
+    </article>
   </div>
 </body>
 </html>`);
