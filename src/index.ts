@@ -127,7 +127,7 @@ app.get('/', (c) => {
     </section>
 
     <section class="card">
-      <h2>Upcoming Dates</h2>
+      <h2>Dates for Events</h2>
       <p class="sub">Pick a date below to RSVP or reach out with questions.</p>
       <ul class="dates">${dateItemsHtml}</ul>
     </section>
